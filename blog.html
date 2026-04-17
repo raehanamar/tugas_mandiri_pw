@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Blog Kenangan — [Nama Kamu]</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Nunito:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Nunito", sans-serif;
+        background: #fffbf0;
+      }
+      h1,
+      h2,
+      h3,
+      .font-display {
+        font-family: "Syne", sans-serif;
+      }
+
+      .page-header {
+        background: linear-gradient(
+          135deg,
+          #fef08a 0%,
+          #fb923c 40%,
+          #f472b6 80%,
+          #c084fc 100%
+        );
+      }
+
+      /* Masonry-style grid */
+      .memory-grid {
+        columns: 1;
+        column-gap: 1.5rem;
+      }
+      @media (min-width: 640px) {
+        .memory-grid {
+          columns: 2;
+        }
+      }
+      @media (min-width: 1024px) {
+        .memory-grid {
+          columns: 3;
+        }
+      }
+
+      .memory-card {
+        break-inside: avoid;
+        margin-bottom: 1.5rem;
+        transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+      .memory-card:hover {
+        transform: scale(1.02) rotate(-0.5deg);
+      }
+      .memory-card:nth-child(even):hover {
+        transform: scale(1.02) rotate(0.5deg);
+      }
+
+      .photo-container {
+        position: relative;
+        overflow: hidden;
+        border-radius: 1.25rem 1.25rem 0 0;
+      }
+      .photo-container img {
+        width: 100%;
+        display: block;
+        transition: transform 0.5s ease;
+      }
+      .memory-card:hover .photo-container img {
+        transform: scale(1.06);
+      }
+
+      .photo-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to top,
+          rgba(0, 0, 0, 0.35) 0%,
+          transparent 50%
+        );
+      }
+
+      .date-badge {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        background: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(8px);
+        border-radius: 999px;
+        padding: 3px 10px;
+        font-size: 0.7rem;
+        font-weight: 700;
+        color: #374151;
+      }
+
+      .tag {
+        display: inline-block;
+        font-size: 0.65rem;
+        font-weight: 700;
+        padding: 2px 8px;
+        border-radius: 999px;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+
+      .nav-back {
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(12px);
+      }
+
+      /* color variants per card */
+      .border-card-1 {
+        border-top: 4px solid #f472b6;
+      }
+      .border-card-2 {
+        border-top: 4px solid #60a5fa;
+      }
+      .border-card-3 {
+        border-top: 4px solid #34d399;
+      }
+      .border-card-4 {
+        border-top: 4px solid #fbbf24;
+      }
+      .border-card-5 {
+        border-top: 4px solid #a78bfa;
+      }
+
+      .tag-pink {
+        background: #fce7f3;
+        color: #be185d;
+      }
+      .tag-blue {
+        background: #dbeafe;
+        color: #1d4ed8;
+      }
+      .tag-green {
+        background: #d1fae5;
+        color: #065f46;
+      }
+      .tag-yellow {
+        background: #fef9c3;
+        color: #854d0e;
+      }
+      .tag-purple {
+        background: #ede9fe;
+        color: #5b21b6;
+      }
+
+      .scroll-top {
+        position: fixed;
+        bottom: 24px;
+        right: 24px;
+        background: linear-gradient(135deg, #fb923c, #f472b6);
+        color: white;
+        border-radius: 50%;
+        width: 48px;
+        height: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+        cursor: pointer;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        transition: transform 0.2s;
+      }
+      .scroll-top:hover {
+        transform: scale(1.1);
+      }
+
+      .fade-slide {
+        opacity: 0;
+        transform: translateY(25px);
+        animation: fadeSlide 0.6s forwards;
+      }
+      @keyframes fadeSlide {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Sticky Nav -->
+    <nav class="nav-back sticky top-0 z-50 border-b border-white/50 shadow-sm">
+      <div
+        class="max-w-5xl mx-auto px-6 py-3 flex items-center justify-between"
+      >
+        <a
+          href="index.html"
+          class="flex items-center gap-2 text-gray-600 hover:text-orange-500 transition font-semibold text-sm"
+        >
+          ← Kembali ke Beranda
+        </a>
+        <span class="font-display font-bold text-gray-800 text-lg"
+          >📔 Blog Kenangan</span
+        >
+        <span class="text-sm text-gray-400">10 Momen</span>
+      </div>
+    </nav>
+
+    <!-- Header -->
+    <div class="page-header py-16 px-6 text-center relative overflow-hidden">
+      <div
+        class="absolute inset-0 opacity-10"
+        style="
+          background-image: radial-gradient(circle, white 1px, transparent 1px);
+          background-size: 24px 24px;
+        "
+      ></div>
+      <div class="relative z-10">
+        <p
+          class="text-white/80 text-sm font-semibold mb-3 tracking-widest uppercase"
+        >
+          Koleksi Kenangan
+        </p>
+        <h1
+          class="font-display text-4xl md:text-6xl font-extrabold text-white drop-shadow-lg mb-4"
+        >
+          Momen yang Tak Terlupakan ✨
+        </h1>
+        <p class="text-white/90 text-lg max-w-lg mx-auto">
+          Setiap foto menyimpan seribu kata. Inilah potongan hidup yang selalu
+          kuingat.
+        </p>
+      </div>
+    </div>
+
+    <!-- Blog Grid -->
+    <main class="max-w-5xl mx-auto px-6 py-12">
+      <div class="memory-grid">
+        <!-- Memory 1 -->
+        <div
+          class="memory-card bg-white rounded-2xl shadow-lg overflow-hidden border-card-1 fade-slide"
+          style="animation-delay: 0.05s"
+        >
+          <div class="photo-container h-90">
+            <img src="foto/penugasanhdd.jpeg" alt="Kenangan 1" loading="lazy" />
+            <div class="photo-overlay"></div>
+            <span class="date-badge">📅 20 July 2024</span>
+          </div>
+          <div class="p-5">
+            <span class="tag tag-pink mb-3">🏫 Kampus</span>
+            <h3 class="font-display font-bold text-gray-800 text-lg mb-2">
+              Hari Penugasan HDD
+            </h3>
+            <p class="text-sm text-gray-500 leading-relaxed">
+              Seru pol dan menemukan teman-teman baru yang seru dan mantap
+              kelompok pinky. 🎓
+            </p>
+          </div>
+        </div>
+
+        <!-- Memory 2 -->
+        <div
+          class="memory-card bg-white rounded-2xl shadow-lg overflow-hidden border-card-2 fade-slide"
+          style="animation-delay: 0.1s"
+        >
+          <div class="photo-container h-50">
+            <img src="foto/hidupsehat.jpeg" alt="Kenangan 2" loading="lazy" />
+            <div class="photo-overlay"></div>
+            <span class="date-badge">📅 10 Apr 2025</span>
+          </div>
+          <div class="p-5">
+            <span class="tag tag-blue mb-3">💪 Sehat</span>
+            <h3 class="font-display font-bold text-gray-800 text-lg mb-2">
+              GYM
+            </h3>
+            <p class="text-sm text-gray-500 leading-relaxed">
+              Bro mencoba hidup sehat tapi cuman bertahan 4 bulan, maklum di
+              serang tugas 😂
+            </p>
+          </div>
+        </div>
+
+        <!-- Memory 3 -->
+        <div
+          class="memory-card bg-white rounded-2xl shadow-lg overflow-hidden border-card-3 fade-slide"
+          style="animation-delay: 0.15s"
+        >
+          <div class="photo-container h-48">
+            <img src="foto/makan-makan.jpeg" alt="Kenangan 3" loading="lazy" />
+            <div class="photo-overlay"></div>
+            <span class="date-badge">📅 12 OKT 2024</span>
+          </div>
+          <div class="p-5">
+            <span class="tag tag-green mb-3">🎉 Makan-makan</span>
+            <h3 class="font-display font-bold text-gray-800 text-lg mb-2">
+              Makan dulu kita
+            </h3>
+            <p class="text-sm text-gray-500 leading-relaxed">
+              Setelah di terjang tugas yang tiada hentinya, sudah waktunya rehat
+              sejenak dengan makan-makan bersama
+            </p>
+          </div>
+        </div>
+
+        <!-- Memory 4 -->
+        <div
+          class="memory-card bg-white rounded-2xl shadow-lg overflow-hidden border-card-2 fade-slide"
+          style="animation-delay: 0.35s"
+        >
+          <div class="photo-container h-100">
+            <img src="foto/stadion.jpeg" alt="Kenangan 7" loading="lazy" />
+            <div class="photo-overlay"></div>
+            <span class="date-badge">📅 16 Feb 2025</span>
+          </div>
+          <div class="p-5">
+            <span class="tag tag-blue mb-3"> 🏟️Stadion</span>
+            <h3 class="font-display font-bold text-gray-800 text-lg mb-2">
+              Nonton Klub Kebanggaan
+            </h3>
+            <p class="text-sm text-gray-500 leading-relaxed">
+              Tak lupa nonton klub kebanggaan samarinda, sudah mencintai klub
+              ini sejak pertama kali ke samarinda 2011-2012
+            </p>
+          </div>
+        </div>
+
+        <!-- Memory 5 -->
+        <div
+          class="memory-card bg-white rounded-2xl shadow-lg overflow-hidden border-card-5 fade-slide"
+          style="animation-delay: 0.25s"
+        >
+          <div class="photo-container h-52">
+            <img src="foto/ngelumpur.jpeg" alt="Kenangan 5" loading="lazy" />
+            <div class="photo-overlay"></div>
+            <span class="date-badge">📅 5 Aug 2024</span>
+          </div>
+          <div class="p-5">
+            <span class="tag tag-purple mb-3">🎮 Hiburan</span>
+            <h3 class="font-display font-bold text-gray-800 text-lg mb-2">
+              Hiburan
+            </h3>
+            <p class="text-sm text-gray-500 leading-relaxed">
+              Oke good event sangat menghibur pls aku mau harddisk lagi 🏆
+            </p>
+          </div>
+        </div>
+
+        <!-- Memory 6 -->
+        <div
+          class="memory-card bg-white rounded-2xl shadow-lg overflow-hidden border-card-1 fade-slide"
+          style="animation-delay: 0.3s"
+        >
+          <div class="photo-container h-60">
+            <img
+              src="foto/cintapendikom.jpeg"
+              alt="Kenangan 6"
+              loading="lazy"
+            />
+            <div class="photo-overlay"></div>
+            <span class="date-badge">📅 28 Okt 2024</span>
+          </div>
+          <div class="p-5">
+            <span class="tag tag-pink mb-3">👨‍👩‍👧 PENDIKOM</span>
+            <h3 class="font-display font-bold text-gray-800 text-lg mb-2">
+              PENDIKOM
+            </h3>
+            <p class="text-sm text-gray-500 leading-relaxed">
+              Pendikom, Generasi Berwawasan Teknologi, Nanananana
+            </p>
+          </div>
+        </div>
+
+        <!-- Memory 7 -->
+        <div
+          class="memory-card bg-white rounded-2xl shadow-lg overflow-hidden border-card-4 fade-slide"
+          style="animation-delay: 0.2s"
+        >
+          <div class="photo-container h-50">
+            <img src="foto/futsal.jpeg" alt="Kenangan 4" loading="lazy" />
+            <div class="photo-overlay"></div>
+            <span class="date-badge">📅 19 November 2019</span>
+          </div>
+          <div class="p-5">
+            <span class="tag tag-yellow mb-3">⚽ Olahraga</span>
+            <h3 class="font-display font-bold text-gray-800 text-lg mb-2">
+              Futsal
+            </h3>
+            <p class="text-sm text-gray-500 leading-relaxed">
+              SMP ikut futsal antar kelas waktu masih kelas 8, di final ketemu
+              kelas 9 lah menang ez bgt
+            </p>
+          </div>
+        </div>
+
+        <!-- Memory 8 -->
+        <div
+          class="memory-card bg-white rounded-2xl shadow-lg overflow-hidden border-card-3 fade-slide"
+          style="animation-delay: 0.4s"
+        >
+          <div class="photo-container h-100">
+            <img src="foto/muncak.jpeg" alt="Kenangan 8" loading="lazy" />
+            <div class="photo-overlay"></div>
+            <span class="date-badge">📅 19 OKT 2024</span>
+          </div>
+          <div class="p-5">
+            <span class="tag tag-green mb-3">🏔️ Alam</span>
+            <h3 class="font-display font-bold text-gray-800 text-lg mb-2">
+              Mendaki puncak kecil
+            </h3>
+            <p class="text-sm text-gray-500 leading-relaxed">
+              Waktu awal jadi maba, di masa perkenalan awal-awal langsung muncak
+              mantap bosku⛰️
+            </p>
+          </div>
+        </div>
+
+        <!-- Memory 9 -->
+        <div
+          class="memory-card bg-white rounded-2xl shadow-lg overflow-hidden border-card-4 fade-slide"
+          style="animation-delay: 0.45s"
+        >
+          <div class="photo-container h-100">
+            <img src="foto/zamanbahari.jpeg" alt="Kenangan 9" loading="lazy" />
+            <div class="photo-overlay"></div>
+            <span class="date-badge">📅 1 July 2012</span>
+          </div>
+          <div class="p-5">
+            <span class="tag tag-yellow mb-3">🌸 Idul FItri</span>
+            <h3 class="font-display font-bold text-gray-800 text-lg mb-2">
+              Family
+            </h3>
+            <p class="text-sm text-gray-500 leading-relaxed">
+              Jujur lupa tahunnya, tapi ini momen idul fitri pertama yang ku
+              ingat setelah spawn di dunia ini
+            </p>
+          </div>
+        </div>
+
+        <!-- Memory 10 -->
+        <div
+          class="memory-card bg-white rounded-2xl shadow-lg overflow-hidden border-card-5 fade-slide"
+          style="animation-delay: 0.5s"
+        >
+          <div class="photo-container h-80">
+            <img src="foto/lulussmk.jpeg" alt="Kenangan 10" loading="lazy" />
+            <div class="photo-overlay"></div>
+            <span class="date-badge">📅 9 MEI 2024</span>
+          </div>
+          <div class="p-5">
+            <span class="tag tag-purple mb-3">❤︎ Lulus SMK</span>
+            <h3 class="font-display font-bold text-gray-800 text-lg mb-2">
+              Graduation day
+            </h3>
+            <p class="text-sm text-gray-500 leading-relaxed">
+              Hari dimana semua perjuangan selama 3 tahun terbayarkan
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- End of memories -->
+      <div
+        class="text-center mt-12 py-10 border-t border-dashed border-orange-200"
+      >
+        <p class="text-4xl mb-3">📸</p>
+        <p class="text-gray-400 text-sm italic">
+          Masih banyak kenangan indah yang akan datang...
+        </p>
+        <a
+          href="index.html"
+          class="inline-block mt-5 px-6 py-2.5 bg-gradient-to-r from-orange-400 to-pink-500 text-white rounded-full font-bold text-sm shadow-lg hover:shadow-xl transition-all hover:-translate-y-0.5"
+        >
+          ← Kembali ke Beranda
+        </a>
+      </div>
+    </main>
+
+    <!-- Scroll to top -->
+    <button
+      class="scroll-top"
+      onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+      title="Scroll ke atas"
+    >
+      ↑
+    </button>
+  </body>
+</html>

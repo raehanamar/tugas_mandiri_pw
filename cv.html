@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CV — [Raehan amardiyah]</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Nunito:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Nunito", sans-serif;
+        background: #f0f4ff;
+      }
+      h1,
+      h2,
+      h3,
+      .font-display {
+        font-family: "Syne", sans-serif;
+      }
+
+      .sidebar {
+        background: linear-gradient(
+          180deg,
+          #6366f1 0%,
+          #8b5cf6 50%,
+          #a855f7 100%
+        );
+      }
+
+      .section-title {
+        font-family: "Syne", sans-serif;
+        font-weight: 800;
+        font-size: 0.75rem;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: #6366f1;
+        border-bottom: 2px solid #e0e7ff;
+        padding-bottom: 6px;
+        margin-bottom: 16px;
+      }
+
+      .timeline-line {
+        position: relative;
+        padding-left: 1.5rem;
+      }
+      .timeline-line::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 6px;
+        bottom: 0;
+        width: 2px;
+        background: linear-gradient(to bottom, #818cf8, #c084fc, transparent);
+      }
+      .timeline-dot {
+        position: absolute;
+        left: -5px;
+        top: 6px;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: white;
+        border: 3px solid #818cf8;
+      }
+
+      .skill-bar-bg {
+        background: #e0e7ff;
+        border-radius: 999px;
+        overflow: hidden;
+        height: 8px;
+      }
+      .skill-bar-fill {
+        height: 100%;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #818cf8, #a78bfa);
+        transition: width 1s ease;
+      }
+
+      .nav-back {
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(12px);
+      }
+
+      .card-shadow {
+        box-shadow: 0 4px 24px rgba(99, 102, 241, 0.1);
+      }
+
+      .print-btn {
+        background: linear-gradient(135deg, #6366f1, #a855f7);
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s;
+      }
+      .print-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(99, 102, 241, 0.4);
+      }
+
+      .lang-dot-full {
+        background: #6366f1;
+      }
+      .lang-dot-empty {
+        background: #e0e7ff;
+      }
+
+      @media print {
+        .no-print {
+          display: none !important;
+        }
+        body {
+          background: white;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Sticky Nav -->
+    <nav
+      class="nav-back no-print sticky top-0 z-50 border-b border-white/50 shadow-sm"
+    >
+      <div
+        class="max-w-5xl mx-auto px-6 py-3 flex items-center justify-between"
+      >
+        <a
+          href="index.html"
+          class="flex items-center gap-2 text-gray-600 hover:text-indigo-500 transition font-semibold text-sm"
+        >
+          ← Kembali ke Beranda
+        </a>
+        <span class="font-display font-bold text-gray-800 text-lg"
+          >📄 Curriculum Vitae</span
+        >
+        <button
+          onclick="window.print()"
+          class="print-btn text-white text-xs font-bold px-4 py-2 rounded-full shadow"
+        >
+          🖨️ Print / Simpan PDF
+        </button>
+      </div>
+    </nav>
+
+    <!-- Main CV -->
+    <div class="max-w-5xl mx-auto px-4 py-10">
+      <div
+        class="bg-white rounded-3xl overflow-hidden card-shadow flex flex-col md:flex-row"
+      >
+        <!-- Sidebar -->
+        <aside class="sidebar w-full md:w-72 flex-shrink-0 p-8 text-white">
+          <!-- Photo -->
+          <div class="flex flex-col items-center mb-8">
+            <div
+              class="w-28 h-28 rounded-full border-4 border-white/50 overflow-hidden shadow-2xl mb-4"
+            >
+              <img
+                src="foto/unmul.jpeg"
+                class="w-full h-full object-cover bg-purple-100"
+                alt="Foto Profil"
+              />
+            </div>
+            <h1 class="text-2xl font-extrabold text-center leading-tight">
+              Raehan Amardiyah
+            </h1>
+            <p class="text-purple-200 text-sm mt-1 text-center">
+              Mahasiswa Pendidikan Komputer · Universitas Mulawarman
+            </p>
+            <div class="mt-3 flex gap-1.5">
+              <span
+                class="bg-white/20 px-2.5 py-0.5 rounded-full text-xs font-semibold"
+                >2024</span
+              >
+              <span
+                class="bg-white/20 px-2.5 py-0.5 rounded-full text-xs font-semibold"
+                >Semester 4</span
+              >
+            </div>
+          </div>
+
+          <!-- Contact Info -->
+          <div class="mb-7">
+            <p
+              class="text-xs font-bold text-purple-300 uppercase tracking-widest mb-4"
+            >
+              Informasi Kontak
+            </p>
+            <div class="space-y-3">
+              <div class="flex items-start gap-3 text-sm">
+                <span class="text-lg mt-0.5">📍</span>
+                <div>
+                  <p class="font-semibold text-white/90">Alamat</p>
+                  <p class="text-purple-200 text-xs">
+                    Samarinda, Kalimantan Timur
+                  </p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3 text-sm">
+                <span class="text-lg mt-0.5">📧</span>
+                <div>
+                  <p class="font-semibold text-white/90">Email</p>
+                  <p class="text-purple-200 text-xs break-all">
+                    raehanamar123@gmail.com
+                  </p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3 text-sm">
+                <span class="text-lg mt-0.5">📱</span>
+                <div>
+                  <p class="font-semibold text-white/90">WhatsApp</p>
+                  <p class="text-purple-200 text-xs">+62 838 3736 6283</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3 text-sm">
+                <span class="text-lg mt-0.5">📸</span>
+                <div>
+                  <p class="font-semibold text-white/90">Instagram</p>
+                  <p class="text-purple-200 text-xs">@raehanamrdyh_</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Skills -->
+          <div class="mb-7">
+            <p
+              class="text-xs font-bold text-purple-300 uppercase tracking-widest mb-4"
+            >
+              Keahlian
+            </p>
+            <div class="space-y-3">
+              <div>
+                <div class="flex justify-between text-xs mb-1.5">
+                  <span class="font-semibold">HTML & CSS</span
+                  ><span class="text-purple-200">80%</span>
+                </div>
+                <div class="skill-bar-bg">
+                  <div class="skill-bar-fill" style="width: 80%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs mb-1.5">
+                  <span class="font-semibold">JavaScript</span
+                  ><span class="text-purple-200">78%</span>
+                </div>
+                <div class="skill-bar-bg">
+                  <div class="skill-bar-fill" style="width: 78%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs mb-1.5">
+                  <span class="font-semibold">Python</span
+                  ><span class="text-purple-200">80%</span>
+                </div>
+                <div class="skill-bar-bg">
+                  <div class="skill-bar-fill" style="width: 80%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs mb-1.5">
+                  <span class="font-semibold">Editing</span
+                  ><span class="text-purple-200">88%</span>
+                </div>
+                <div class="skill-bar-bg">
+                  <div class="skill-bar-fill" style="width: 88%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs mb-1.5">
+                  <span class="font-semibold">Microsoft Office</span
+                  ><span class="text-purple-200">85%</span>
+                </div>
+                <div class="skill-bar-bg">
+                  <div class="skill-bar-fill" style="width: 85%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Language -->
+          <div class="mb-7">
+            <p
+              class="text-xs font-bold text-purple-300 uppercase tracking-widest mb-4"
+            >
+              Bahasa
+            </p>
+            <div class="space-y-3">
+              <div class="flex items-center justify-between text-sm">
+                <span class="font-semibold">Indonesia</span>
+                <div class="flex gap-1">
+                  <div class="w-3 h-3 rounded-full lang-dot-full"></div>
+                  <div class="w-3 h-3 rounded-full lang-dot-full"></div>
+                  <div class="w-3 h-3 rounded-full lang-dot-full"></div>
+                  <div class="w-3 h-3 rounded-full lang-dot-full"></div>
+                  <div class="w-3 h-3 rounded-full lang-dot-full"></div>
+                </div>
+              </div>
+              <div class="flex items-center justify-between text-sm">
+                <span class="font-semibold">English</span>
+                <div class="flex gap-1">
+                  <div class="w-3 h-3 rounded-full lang-dot-full"></div>
+                  <div class="w-3 h-3 rounded-full lang-dot-full"></div>
+                  <div class="w-3 h-3 rounded-full lang-dot-full"></div>
+                  <div class="w-3 h-3 rounded-full lang-dot-empty"></div>
+                  <div class="w-3 h-3 rounded-full lang-dot-empty"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hobbies -->
+          <div>
+            <p
+              class="text-xs font-bold text-purple-300 uppercase tracking-widest mb-4"
+            >
+              Hobi
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <span class="bg-white/20 text-xs px-3 py-1 rounded-full"
+                >📸 Fotografi</span
+              >
+              <span class="bg-white/20 text-xs px-3 py-1 rounded-full"
+                >🍿 Cinema</span
+              >
+              <span class="bg-white/20 text-xs px-3 py-1 rounded-full"
+                >✈️ Healing</span
+              >
+              <span class="bg-white/20 text-xs px-3 py-1 rounded-full"
+                >💻 Gaming</span
+              >
+            </div>
+          </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 p-8">
+          <!-- About -->
+          <section class="mb-8">
+            <p class="section-title">Tentang Saya</p>
+            <p class="text-gray-600 text-sm leading-relaxed">
+              Mahasiswa Pendidikan Komputer yang memiliki minat besar dalam
+              bidang teknologi, khususnya komputer dan jaringan. Aktif
+              mengembangkan keterampilan melalui pembelajaran mandiri dan
+              pengalaman praktis. Memiliki kemampuan komunikasi yang baik, mampu
+              bekerja sama dalam tim, serta adaptif terhadap perkembangan
+              teknologi yang terus berubah.
+            </p>
+          </section>
+
+          <!-- Pendidikan -->
+          <section class="mb-8">
+            <p class="section-title">Pendidikan</p>
+            <div class="space-y-5">
+              <div class="timeline-line relative pl-6">
+                <div
+                  class="timeline-dot"
+                  style="
+                    background: linear-gradient(135deg, #818cf8, #a78bfa);
+                    border: none;
+                  "
+                ></div>
+                <div
+                  class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1"
+                >
+                  <div>
+                    <h3 class="font-display font-bold text-gray-800">
+                      S1 Pendidikan Komputer
+                    </h3>
+                    <p class="text-indigo-500 text-sm font-semibold">
+                      Universitas Mulawarman
+                    </p>
+                    <p class="text-gray-500 text-xs mt-1">
+                      IPK: 3.8 / 4.0 · Semester 4
+                    </p>
+                  </div>
+                  <span
+                    class="bg-indigo-50 text-indigo-600 text-xs font-bold px-3 py-1 rounded-full h-fit whitespace-nowrap"
+                    >2024 — Sekarang</span
+                  >
+                </div>
+              </div>
+
+              <div class="timeline-line relative pl-6">
+                <div
+                  class="timeline-dot"
+                  style="
+                    background: linear-gradient(135deg, #a78bfa, #c084fc);
+                    border: none;
+                  "
+                ></div>
+                <div
+                  class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1"
+                >
+                  <div>
+                    <h3 class="font-display font-bold text-gray-800">
+                      SMK NEGERI 7 SAMARINDA
+                    </h3>
+                    <p class="text-purple-500 text-sm font-semibold">
+                      Jurusan TJKT
+                    </p>
+                    <p class="text-gray-500 text-xs mt-1">
+                      Nilai UN: 88.5 · Lulus dengan Predikat Memuaskan
+                    </p>
+                  </div>
+                  <span
+                    class="bg-purple-50 text-purple-600 text-xs font-bold px-3 py-1 rounded-full h-fit whitespace-nowrap"
+                    >2021 — 2024</span
+                  >
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Pengalaman -->
+          <section class="mb-8">
+            <p class="section-title">Pengalaman & Organisasi</p>
+            <div class="space-y-5">
+              <div class="timeline-line relative pl-6">
+                <div
+                  class="timeline-dot"
+                  style="
+                    background: linear-gradient(135deg, #34d399, #06b6d4);
+                    border: none;
+                  "
+                ></div>
+                <div
+                  class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1"
+                >
+                  <div>
+                    <h3 class="font-display font-bold text-gray-800">
+                      Seller Itemku (Freelance)
+                    </h3>
+                    <p class="text-emerald-600 text-sm font-semibold">
+                      ITEMKU — Platform Jual Beli Game
+                    </p>
+                    <p class="text-gray-500 text-xs mt-1">
+                      Menjual dan mengelola transaksi item game secara online
+                      melalui platform digital. Bertanggung jawab dalam melayani
+                      pelanggan, menjaga kepercayaan pembeli, serta mengatur
+                      proses jual beli agar berjalan dengan lancar dan aman.
+                    </p>
+                  </div>
+                  <span
+                    class="bg-emerald-50 text-emerald-600 text-xs font-bold px-3 py-1 rounded-full h-fit whitespace-nowrap"
+                    >2025 — sekarang</span
+                  >
+                </div>
+              </div>
+
+              <div class="timeline-line relative pl-6">
+                <div
+                  class="timeline-dot"
+                  style="
+                    background: linear-gradient(135deg, #fbbf24, #fb923c);
+                    border: none;
+                  "
+                ></div>
+                <div
+                  class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1"
+                >
+                  <div>
+                    <h3 class="font-display font-bold text-gray-800">
+                      Asisten Usaha Keluarga (Penjualan)
+                    </h3>
+                    <p class="text-amber-600 text-sm font-semibold">
+                      Usaha Keluarga — Jualan
+                    </p>
+                    <p class="text-gray-500 text-xs mt-1">
+                      Terlibat dalam kegiatan penjualan, melayani pelanggan,
+                      serta mengelola transaksi. Meningkatkan kemampuan
+                      komunikasi, negosiasi, dan pelayanan pelanggan.
+                    </p>
+                  </div>
+                  <span
+                    class="bg-amber-50 text-amber-600 text-xs font-bold px-3 py-1 rounded-full h-fit whitespace-nowrap"
+                    >2024 — sekarang</span
+                  >
+                </div>
+              </div>
+
+              <div class="timeline-line relative pl-6">
+                <div
+                  class="timeline-dot"
+                  style="
+                    background: linear-gradient(135deg, #f472b6, #e879f9);
+                    border: none;
+                  "
+                ></div>
+                <div
+                  class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1"
+                >
+                  <div>
+                    <h3 class="font-display font-bold text-gray-800">
+                      Anggota Sosial dan Masyarakat
+                    </h3>
+                    <p class="text-pink-600 text-sm font-semibold">
+                      HIMAPKOM — Universitas Mulawarman
+                    </p>
+                    <p class="text-gray-500 text-xs mt-1">
+                      Berpartisipasi dalam kegiatan sosial dan kemasyarakatan,
+                      termasuk membantu pelaksanaan acara, koordinasi peserta,
+                      serta dokumentasi kegiatan. Berkontribusi dalam kerja tim
+                      untuk memastikan kegiatan berjalan dengan tertib dan
+                      lancar
+                    </p>
+                  </div>
+                  <span
+                    class="bg-pink-50 text-pink-600 text-xs font-bold px-3 py-1 rounded-full h-fit whitespace-nowrap"
+                    >2025</span
+                  >
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Prestasi -->
+          <section class="mb-8">
+            <p class="section-title">Prestasi/Sertifikat</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div
+                class="bg-gradient-to-br from-amber-50 to-orange-50 border border-amber-100 rounded-xl p-4 text-center"
+              >
+                <div class="text-2xl mb-1">📜</div>
+                <p class="font-display font-bold text-gray-800 text-sm">
+                  Cisco IT Essentials Certificate
+                </p>
+                <p class="text-xs text-gray-500 mt-1">
+                  Cisco — 2024 · Tingkat Internasional
+                </p>
+              </div>
+              <div
+                class="bg-gradient-to-br from-blue-50 to-indigo-50 border border-blue-100 rounded-xl p-4 mx-auto text-center justify-self-center"
+              >
+                <div class="text-2xl mb-1">🎖️</div>
+                <p class="font-display font-bold text-gray-800 text-sm">
+                  Peringkat Harapan 2 Lomba Tilawah Al-Qur’an
+                </p>
+                <p class="text-xs text-gray-500 mt-1">
+                  Tingkat Kabupaten — 2017
+                </p>
+              </div>
+              <div
+                class="bg-gradient-to-br from-purple-50 to-pink-50 border border-purple-100 rounded-xl p-4 mx-auto text-center justify-self-center"
+              >
+                <div class="text-2xl mb-1">📜</div>
+                <p class="font-display font-bold text-gray-800 text-sm">
+                  Cisco Certified Network Associate (CCNA)
+                </p>
+                <p class="text-xs text-gray-500 mt-1">
+                  Cisco — 2024 · Tingkat Internasional
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Tech Stack -->
+          <section>
+            <p class="section-title">Teknologi & Tools</p>
+            <div class="flex flex-wrap gap-2">
+              <span
+                class="bg-orange-100 text-orange-700 px-3 py-1 rounded-full text-xs font-bold"
+                >HTML5</span
+              >
+              <span
+                class="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-xs font-bold"
+                >CSS3</span
+              >
+              <span
+                class="bg-yellow-100 text-yellow-700 px-3 py-1 rounded-full text-xs font-bold"
+                >JavaScript</span
+              >
+              <span
+                class="bg-cyan-100 text-cyan-700 px-3 py-1 rounded-full text-xs font-bold"
+                >Tailwind CSS</span
+              >
+              <span
+                class="bg-sky-100 text-sky-700 px-3 py-1 rounded-full text-xs font-bold"
+                >CapCut</span
+              >
+              <span
+                class="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-xs font-bold"
+                >Python</span
+              >
+              <span
+                class="bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-xs font-bold"
+                >Git & GitHub</span
+              >
+              <span
+                class="bg-indigo-100 text-indigo-700 px-3 py-1 rounded-full text-xs font-bold"
+                >VS Code</span
+              >
+              <span
+                class="bg-pink-100 text-pink-700 px-3 py-1 rounded-full text-xs font-bold"
+                >Canva</span
+              >
+              <span
+                class="bg-emerald-100 text-emerald-700 px-3 py-1 rounded-full text-xs font-bold"
+                >MySQL</span
+              >
+            </div>
+          </section>
+        </main>
+      </div>
+
+      <!-- Back button -->
+      <div class="text-center mt-8 no-print">
+        <a
+          href="index.html"
+          class="inline-block px-6 py-2.5 bg-gradient-to-r from-indigo-500 to-purple-500 text-white rounded-full font-bold text-sm shadow-lg hover:shadow-xl transition-all hover:-translate-y-0.5"
+        >
+          ← Kembali ke Beranda
+        </a>
+      </div>
+    </div>
+  </body>
+</html>
